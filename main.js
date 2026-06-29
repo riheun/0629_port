@@ -70,8 +70,9 @@ function updateAuthUI() {
   updateEditableState(auth.isLoggedIn);
   const addBtn = $("#addProjectBtn");
   if (addBtn) {
-    addBtn.disabled = !auth.isLoggedIn;
+    addBtn.disabled = false;
     addBtn.classList.toggle("disabled", !auth.isLoggedIn);
+    addBtn.setAttribute("aria-disabled", auth.isLoggedIn ? "false" : "true");
     addBtn.title = auth.isLoggedIn
       ? "새 프로젝트 추가"
       : "로그인 후 프로젝트를 추가할 수 있습니다.";
@@ -150,30 +151,33 @@ const BG_COLORS = {
 let projects = [
   {
     id: 1,
-    name: "AI 채팅 인터페이스",
-    desc: "ChatGPT API를 활용한 대화형 웹 애플리케이션. 대화 히스토리 저장, 다크모드, 스트리밍 응답 기능을 구현했습니다.",
-    tags: ["React", "ChatGPT API", "Tailwind CSS"],
-    link: "https://github.com/yourusername/ai-chat",
+    name: "Logitics ERP Pub",
+    desc: "기업용 ERP 퍼블리싱 프로젝트로, 데이터 시각화와 UI 구성에 집중한 반응형 대시보드를 구현했습니다.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    link: "https://github.com/riheun/logitics_erp_pub.git",
     color: "lavender",
-    emoji: "🤖",
+    emoji: "📊",
+    image: "images/1.PNG",
   },
   {
     id: 2,
-    name: "쇼핑몰 프론트엔드",
-    desc: "Next.js 기반의 반응형 쇼핑몰 UI. 상품 필터링, 장바구니, 결제 플로우까지 완성된 풀 프론트엔드 프로젝트입니다.",
-    tags: ["Next.js", "JavaScript", "CSS Grid"],
-    link: "https://github.com/yourusername/shop-frontend",
+    name: "Pizza Cards",
+    desc: "피자 주문 UI를 카드형으로 구성한 프로젝트로, 인터랙티브한 메뉴 선택과 모바일 최적화를 구현했습니다.",
+    tags: ["React", "CSS", "UI"],
+    link: "https://github.com/riheun/PizzaCards.git",
     color: "mint",
-    emoji: "🛒",
+    emoji: "🍕",
+    image: "images/2.PNG",
   },
   {
     id: 3,
-    name: "날씨 대시보드",
-    desc: "OpenWeather API와 Python Flask 백엔드를 연동한 날씨 시각화 대시보드. 차트와 애니메이션으로 데이터를 직관적으로 표현했습니다.",
-    tags: ["Python", "JavaScript", "Chart.js"],
-    link: "https://github.com/yourusername/weather-dash",
+    name: "Lium Garden",
+    desc: "정원 관리 웹 서비스 프로젝트로, 사용자 친화적인 정보 구성과 시각적 디자인을 중심으로 개발했습니다.",
+    tags: ["JavaScript", "UI", "Responsive"],
+    link: "https://github.com/riheun/liumgarden.git",
     color: "sky",
-    emoji: "🌤️",
+    emoji: "🌿",
+    image: "images/3.PNG",
   },
 ];
 
@@ -226,8 +230,13 @@ function renderProjects() {
       </div>
       `;
 
+    const imageMarkup = p.image
+      ? `<div class="project-image"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)} 프로젝트 이미지" /></div>`
+      : "";
+
     card.innerHTML = `
       ${actionButtons}
+      ${imageMarkup}
       <p class="project-name">${escapeHTML(p.name)}</p>
       <p class="project-desc">${escapeHTML(p.desc)}</p>
       <div class="project-tags">${buildTagsHTML(p.tags)}</div>
@@ -289,6 +298,7 @@ function openModal(id = null) {
     $("#mDesc").value = p.desc;
     $("#mTags").value = p.tags.join(", ");
     $("#mLink").value = p.link || "";
+    $("#mImage").value = p.image || "";
     selectedColor = p.color || "lavender";
     $(".modal-title").textContent = "프로젝트 수정";
   } else {
@@ -296,14 +306,10 @@ function openModal(id = null) {
     $("#mDesc").value = "";
     $("#mTags").value = "";
     $("#mLink").value = "";
+    $("#mImage").value = "";
     selectedColor = "lavender";
     $(".modal-title").textContent = "프로젝트 추가";
   }
-
-  // sync color picker
-  $$(".color-opt").forEach((opt) => {
-    opt.classList.toggle("selected", opt.dataset.color === selectedColor);
-  });
 
   backdrop.classList.remove("hidden");
   requestAnimationFrame(() => backdrop.classList.add("visible"));
@@ -353,6 +359,7 @@ modalSave.addEventListener("click", () => {
     .map((t) => t.trim())
     .filter(Boolean);
   const link = $("#mLink").value.trim();
+  const image = $("#mImage").value.trim();
   const emoji = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
 
   if (editingId !== null) {
@@ -364,6 +371,7 @@ modalSave.addEventListener("click", () => {
         desc,
         tags,
         link,
+        image,
         color: selectedColor,
       };
     }
@@ -375,6 +383,7 @@ modalSave.addEventListener("click", () => {
       desc,
       tags,
       link,
+      image,
       color: selectedColor,
       emoji,
     });
@@ -386,7 +395,9 @@ modalSave.addEventListener("click", () => {
 
 $("#addProjectBtn").addEventListener("click", () => {
   if (!auth.isLoggedIn) {
-    alert("로그인한 사용자만 프로젝트를 추가할 수 있습니다.");
+    alert(
+      "로그인해야 프로젝트를 추가할 수 있습니다. 로그인 페이지로 이동합니다.",
+    );
     window.location.href = "login.html";
     return;
   }

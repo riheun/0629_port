@@ -759,6 +759,21 @@ body {
 .project-emoji {
   font-size: 2rem;
 }
+.project-image {
+  width: 100%;
+  border-radius: calc(var(--radius) - 4px);
+  overflow: hidden;
+  margin-bottom: 18px;
+  aspect-ratio: 16 / 10;
+  max-height: 190px;
+  background: rgba(255, 255, 255, 0.85);
+}
+.project-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
 .project-edit-btn {
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba(0, 0, 0, 0.1);
@@ -847,6 +862,13 @@ body {
   border-color: var(--lilac);
   color: var(--ink);
   background: var(--lavender);
+}
+.btn-add-project.disabled {
+  opacity: 0.72;
+  border-color: rgba(26, 26, 46, 0.12);
+  color: rgba(26, 26, 46, 0.5);
+  background: rgba(242, 242, 246, 0.9);
+  cursor: not-allowed;
 }
 
 /* ============================================================
