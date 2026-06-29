@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>로그인 | dev.me</title>
+
+    <!-- Google Fonts: Space Grotesk + Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-white text-ink font-sans antialiased">
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <span class="nav-logo font-display">로그인</span>
+          <p>계정 정보를 입력하고 로그인하세요.</p>
+        </div>
+
+        <form class="auth-form" action="#" method="post">
+          <div class="form-field">
+            <label for="email">이메일</label>
+            <input
+              id="email"
+              type="email"
+              class="input-field"
+              placeholder="your@email.com"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="password">비밀번호</label>
+            <input
+              id="password"
+              type="password"
+              class="input-field"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <label class="checkbox-label">
+              <input type="checkbox" name="remember" /> 로그인 상태 유지
+            </label>
+            <a href="#" class="aux-link">비밀번호 찾기</a>
+          </div>
+
+          <button type="submit" class="btn-primary btn-login">로그인</button>
+        </form>
+
+        <div class="auth-footer" style="margin-top: 18px">
+          <p>
+            계정이 없으신가요?
+            <a href="signup.html" class="aux-link">회원가입</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <script>
+      const AUTH_KEY = "portfolioAuth";
+      const AUTH_EMAIL_KEY = "portfolioUserEmail";
+      const AUTH_PASS_KEY = "portfolioUserPassword";
+
+      document
+        .querySelector(".auth-form")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+          const email = document.querySelector("#email").value.trim();
+          const password = document.querySelector("#password").value.trim();
+
+          if (!email || !password) {
+            alert("이메일과 비밀번호를 모두 입력해 주세요.");
+            return;
+          }
+
+          const storedEmail = localStorage.getItem(AUTH_EMAIL_KEY);
+          const storedPassword = localStorage.getItem(AUTH_PASS_KEY);
+
+          if (!storedEmail || !storedPassword) {
+            alert("등록된 계정이 없습니다. 회원가입 후 로그인해 주세요.");
+            window.location.href = "signup.html";
+            return;
+          }
+
+          if (email !== storedEmail || password !== storedPassword) {
+            alert("이메일 또는 비밀번호가 일치하지 않습니다.");
+            return;
+          }
+
+          localStorage.setItem(AUTH_KEY, "true");
+          localStorage.setItem(AUTH_EMAIL_KEY, email);
+          alert("로그인 되었습니다.");
+          window.location.href = "index.html";
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>포트폴리오 | 프론트엔드 개발자</title>
+
+    <!-- Google Fonts: Space Grotesk + Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-white text-ink font-sans antialiased">
+    <!-- ══════════════════════════════════
+       NAV
+  ══════════════════════════════════ -->
+    <nav id="navbar">
+      <div class="nav-inner">
+        <span class="nav-logo font-display editable" contenteditable="true"
+          >dev.me</span
+        >
+        <ul class="nav-links">
+          <li><a href="#hero">홈</a></li>
+          <li><a href="#about">소개</a></li>
+          <li><a href="#stack">기술스택</a></li>
+          <li><a href="#projects">프로젝트</a></li>
+          <li><a href="#contact">연락처</a></li>
+          <li><a id="authNavLink" href="login.html">로그인</a></li>
+        </ul>
+        <button class="nav-hamburger" id="hamburger" aria-label="메뉴 열기">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="nav-mobile-menu" id="mobileMenu">
+        <a href="#hero" class="mobile-link">홈</a>
+        <a href="#about" class="mobile-link">소개</a>
+        <a href="#stack" class="mobile-link">기술스택</a>
+        <a href="#projects" class="mobile-link">프로젝트</a>
+        <a href="#contact" class="mobile-link">연락처</a>
+        <a id="authMobileLink" href="login.html" class="mobile-link">로그인</a>
+      </div>
+    </nav>
+
+    <!-- ══════════════════════════════════
+       HERO
+  ══════════════════════════════════ -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+      </div>
+      <div class="hero-content fade-up">
+        <div class="hero-badge">
+          <!-- AI spark icon -->
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"
+            />
+          </svg>
+          <span class="editable" contenteditable="true"
+            >생성형 AI × 프론트엔드</span
+          >
+        </div>
+
+        <h1 class="hero-title font-display">
+          <span class="editable" contenteditable="true">AI를 도구로,</span
+          ><br />
+          <span class="hero-highlight editable" contenteditable="true"
+            >코드를 예술로.</span
+          >
+        </h1>
+
+        <p class="hero-sub editable" contenteditable="true">
+          안녕하세요! 대우능력개발원 '생성형 AI 프론트엔드 개발자 과정'을
+          수료하고<br class="hidden sm:block" />
+          곧 졸업을 앞두고 있는 신입 프론트엔드 개발자입니다.<br
+            class="hidden sm:block"
+          />
+          AI 기술을 적극 활용해 더 빠르고 정교한 UI를 만들어 냅니다.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary">프로젝트 보기</a>
+          <a href="#contact" class="btn-ghost">연락하기</a>
+        </div>
+
+        <!-- floating chips -->
+        <div class="hero-chips">
+          <span class="chip chip-lavender">React</span>
+          <span class="chip chip-mint">Next.js</span>
+          <span class="chip chip-peach">ChatGPT API</span>
+          <span class="chip chip-sky">Figma</span>
+        </div>
+      </div>
+
+      <!-- hero visual card -->
+      <div class="hero-visual fade-up delay-200">
+        <div class="hero-card">
+          <div class="hero-card-avatar">
+            <label
+              for="avatarUpload"
+              class="avatar-label"
+              title="클릭해서 사진 변경"
+            >
+              <img
+                id="avatarImg"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='60' fill='%23C9B8F0'/%3E%3Ccircle cx='60' cy='45' r='22' fill='%23fff' opacity='.8'/%3E%3Cellipse cx='60' cy='95' rx='32' ry='20' fill='%23fff' opacity='.8'/%3E%3C/svg%3E"
+                alt="프로필 사진"
+              />
+              <div class="avatar-overlay">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"
+                  />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+              </div>
+            </label>
+            <input
+              type="file"
+              id="avatarUpload"
+              accept="image/*"
+              class="hidden"
+            />
+          </div>
+          <p
+            class="hero-card-name font-display editable"
+            contenteditable="true"
+          >
+            홍길동
+          </p>
+          <p class="hero-card-role editable" contenteditable="true">
+            Frontend Developer
+          </p>
+          <div class="hero-card-stats">
+            <div class="stat">
+              <span class="stat-num editable" contenteditable="true">8+</span
+              ><span class="stat-lbl">프로젝트</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-num editable" contenteditable="true">6mo</span
+              ><span class="stat-lbl">수련 기간</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-num editable" contenteditable="true">∞</span
+              ><span class="stat-lbl">열정</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       ABOUT (Bento Grid)
+  ══════════════════════════════════ -->
+    <section id="about" class="section-wrap">
+      <div class="section-label">ABOUT ME</div>
+      <h2 class="section-title font-display">저는 이런 사람입니다</h2>
+
+      <div class="bento-about">
+        <!-- Card 1 — intro -->
+        <div class="bento-card card-lavender fade-up">
+          <div class="bento-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </div>
+          <h3
+            class="bento-heading font-display editable"
+            contenteditable="true"
+          >
+            기본기가 탄탄한 개발자
+          </h3>
+          <p class="bento-text editable" contenteditable="true">
+            대우능력개발원에서 6개월간 HTML·CSS·JavaScript 기초부터
+            React·Next.js 실전까지 체계적으로 학습했습니다. 단순 기능 구현을
+            넘어 사용자 경험과 코드 품질 모두를 고려합니다.
+          </p>
+        </div>
+
+        <!-- Card 2 — AI -->
+        <div class="bento-card card-mint fade-up delay-100">
+          <div class="bento-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <path d="M7 17v-3a3 3 0 013-3h1" />
+            </svg>
+          </div>
+          <h3
+            class="bento-heading font-display editable"
+            contenteditable="true"
+          >
+            AI를 활용하는 개발자
+          </h3>
+          <p class="bento-text editable" contenteditable="true">
+            ChatGPT, GitHub Copilot, Claude 등 생성형 AI를 개발 워크플로우에
+            통합해 아이디어 기획부터 코드 리뷰까지 생산성을 극대화합니다.
+          </p>
+        </div>
+
+        <!-- Card 3 — design -->
+        <div class="bento-card card-peach fade-up delay-200">
+          <div class="bento-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <h3
+            class="bento-heading font-display editable"
+            contenteditable="true"
+          >
+            디자인 감각을 갖춘 개발자
+          </h3>
+          <p class="bento-text editable" contenteditable="true">
+            Figma로 직접 UI를 디자인하고 픽셀 퍼펙트하게 구현합니다. 미적 감각과
+            기술력을 동시에 갖춰 디자이너와 원활하게 협업할 수 있습니다.
+          </p>
+        </div>
+
+        <!-- Card 4 — wide: timeline -->
+        <div class="bento-card card-sky bento-wide fade-up delay-150">
+          <div class="bento-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+          <h3 class="bento-heading font-display">학습 여정</h3>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div>
+                <p class="tl-date editable" contenteditable="true">2024.03</p>
+                <p class="tl-desc editable" contenteditable="true">
+                  대우능력개발원 '생성형 AI 프론트엔드' 과정 입과
+                </p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div>
+                <p class="tl-date editable" contenteditable="true">2024.06</p>
+                <p class="tl-desc editable" contenteditable="true">
+                  React & Next.js 심화 과정 수강, AI API 통합 프로젝트 완료
+                </p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div>
+                <p class="tl-date editable" contenteditable="true">2024.09</p>
+                <p class="tl-desc editable" contenteditable="true">
+                  과정 수료 및 대학교 졸업 예정, 취업 준비 중 🚀
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       TECH STACK
+  ══════════════════════════════════ -->
+    <section id="stack" class="section-wrap section-alt">
+      <div class="section-label">TECH STACK</div>
+      <h2 class="section-title font-display">보유 기술</h2>
+      <p class="section-sub editable" contenteditable="true">
+        배운 기술들로 더 나은 제품을 만들어 나갑니다.
+      </p>
+
+      <div class="stack-grid">
+        <!-- HTML5 -->
+        <div class="stack-card fade-up">
+          <div class="stack-icon-wrap" style="background: #ffe4cc">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <path d="M4 2l2.4 26.8L16 31l9.6-2.2L28 2z" fill="#E44D26" />
+              <path d="M16 28.4V4.4H25.6L23.6 25.2z" fill="#F16529" />
+              <path
+                d="M9.2 12h6.8v3.6H9.6l.3 3.4H16V22.6l-4.4-1.2-.3-3.2H8l.6 6.8 7.4 2v-3.8l-4.2-1.2z"
+                fill="#fff"
+              />
+              <path
+                d="M16 12h3.2l-.3 3.6H16v3.4h2.6l-.3 3.2-2.3.6v3.8l7.3-2-.1-1-.9-9.8.2-2.8H16z"
+                fill="#EEE"
+              />
+            </svg>
+          </div>
+          <span class="stack-name">HTML5</span>
+          <span class="stack-level">능숙</span>
+        </div>
+
+        <!-- CSS3 -->
+        <div class="stack-card fade-up delay-50">
+          <div class="stack-icon-wrap" style="background: #dcf0ff">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <path d="M4 2l2.4 26.8L16 31l9.6-2.2L28 2z" fill="#1572B6" />
+              <path d="M16 28.4V4.4H25.6L23.6 25.2z" fill="#33A9DC" />
+              <path
+                d="M9.2 18.4l.3 3.4 6.5 1.8v-3.8l-3.4-.9-.2-2.5H16v-3.6H8.8l.6 6.8 6.6 1.8V18.4H9.2zM16 8h7.3l-.2 2.6H16V8z"
+                fill="#EEE"
+              />
+              <path
+                d="M16 14.4h3l-.3 3.6-2.7.8v3.8l6.4-1.8 1-10.4.2-2H16z"
+                fill="#fff"
+              />
+            </svg>
+          </div>
+          <span class="stack-name">CSS3</span>
+          <span class="stack-level">능숙</span>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="stack-card fade-up delay-100">
+          <div class="stack-icon-wrap" style="background: #fffacc">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <rect width="32" height="32" rx="4" fill="#F0DB4F" />
+              <path
+                d="M9.5 25.5l2.4-1.4c.5.8.9 1.5 1.9 1.5 1 0 1.6-.4 1.6-1.9V15h3v8.8c0 3.1-1.8 4.6-4.5 4.6-2.4 0-3.8-1.2-4.4-2.9zM20.5 25l2.4-1.4c.6 1 1.4 1.8 2.9 1.8 1.2 0 1.9-.6 1.9-1.4 0-1-.8-1.3-2.1-1.9l-.7-.3c-2.1-.9-3.4-2-3.4-4.4 0-2.2 1.7-3.8 4.3-3.8 1.9 0 3.2.7 4.2 2.4l-2.3 1.5c-.5-.9-1-1.2-1.9-1.2-.9 0-1.4.5-1.4 1.2 0 .8.5 1.1 1.7 1.7l.7.3c2.4 1 3.7 2.1 3.7 4.5 0 2.6-2 4-4.7 4-2.6 0-4.3-1.2-5.3-2.8z"
+                fill="#323330"
+              />
+            </svg>
+          </div>
+          <span class="stack-name">JavaScript</span>
+          <span class="stack-level">능숙</span>
+        </div>
+
+        <!-- React -->
+        <div class="stack-card fade-up delay-150">
+          <div class="stack-icon-wrap" style="background: #d4f0e8">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <circle cx="16" cy="16" r="3" fill="#61DAFB" />
+              <ellipse
+                cx="16"
+                cy="16"
+                rx="14"
+                ry="5.5"
+                fill="none"
+                stroke="#61DAFB"
+                stroke-width="1.5"
+              />
+              <ellipse
+                cx="16"
+                cy="16"
+                rx="14"
+                ry="5.5"
+                fill="none"
+                stroke="#61DAFB"
+                stroke-width="1.5"
+                transform="rotate(60 16 16)"
+              />
+              <ellipse
+                cx="16"
+                cy="16"
+                rx="14"
+                ry="5.5"
+                fill="none"
+                stroke="#61DAFB"
+                stroke-width="1.5"
+                transform="rotate(120 16 16)"
+              />
+            </svg>
+          </div>
+          <span class="stack-name">React</span>
+          <span class="stack-level">학습 중</span>
+        </div>
+
+        <!-- Next.js -->
+        <div class="stack-card fade-up delay-200">
+          <div class="stack-icon-wrap" style="background: #e8e4f8">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <circle cx="16" cy="16" r="14" fill="#000" />
+              <path
+                d="M11.5 10h2v8.5l8.5-8.5H24l-8.5 8.5L24 24h-2.5l-10-12z"
+                fill="#fff"
+              />
+            </svg>
+          </div>
+          <span class="stack-name">Next.js</span>
+          <span class="stack-level">학습 중</span>
+        </div>
+
+        <!-- Python -->
+        <div class="stack-card fade-up delay-250">
+          <div class="stack-icon-wrap" style="background: #e0f0ff">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <path
+                d="M16 3c-4 0-6.5 1.8-6.5 4.5v2H16v1H7C4.2 10.5 2 12.7 2 16c0 3.2 2.2 5.5 5 5.5h2v-2.5c0-2.8 2-4.5 5-4.5h7c2.8 0 5-2 5-4.5v-4C26 3.8 21 3 16 3zm-1.5 3.5c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5S13 8.8 13 8s.7-1.5 1.5-1.5z"
+                fill="#3776AB"
+              />
+              <path
+                d="M16 29c4 0 6.5-1.8 6.5-4.5v-2H16v-1h9c2.8 0 5-2.2 5-5.5 0-3.2-2.2-5.5-5-5.5h-2v2.5c0 2.8-2 4.5-5 4.5H12c-2.8 0-5 2-5 4.5v4C7 28.2 12 29 16 29zm1.5-3.5c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5z"
+                fill="#FFD43B"
+              />
+            </svg>
+          </div>
+          <span class="stack-name">Python</span>
+          <span class="stack-level">기초</span>
+        </div>
+
+        <!-- Figma -->
+        <div class="stack-card fade-up delay-300">
+          <div class="stack-icon-wrap" style="background: #ffe8dc">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <rect x="8" y="2" width="8" height="10" rx="4" fill="#F24E1E" />
+              <rect x="16" y="2" width="8" height="10" rx="4" fill="#FF7262" />
+              <rect x="8" y="12" width="8" height="10" rx="4" fill="#A259FF" />
+              <circle cx="20" cy="17" r="4" fill="#1ABCFE" />
+              <rect x="8" y="22" width="8" height="8" rx="4" fill="#0ACF83" />
+            </svg>
+          </div>
+          <span class="stack-name">Figma</span>
+          <span class="stack-level">능숙</span>
+        </div>
+
+        <!-- Notion -->
+        <div class="stack-card fade-up delay-350">
+          <div class="stack-icon-wrap" style="background: #f0f0f0">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <rect width="32" height="32" rx="6" fill="#fff" />
+              <path
+                d="M8 6h10.5l7.5 7.5V26H8V6z"
+                fill="#fff"
+                stroke="#000"
+                stroke-width="1.5"
+              />
+              <path
+                d="M18.5 6v7.5H26"
+                fill="none"
+                stroke="#000"
+                stroke-width="1.5"
+              />
+              <line
+                x1="11"
+                y1="13"
+                x2="22"
+                y2="13"
+                stroke="#000"
+                stroke-width="1.2"
+              />
+              <line
+                x1="11"
+                y1="17"
+                x2="22"
+                y2="17"
+                stroke="#000"
+                stroke-width="1.2"
+              />
+              <line
+                x1="11"
+                y1="21"
+                x2="18"
+                y2="21"
+                stroke="#000"
+                stroke-width="1.2"
+              />
+            </svg>
+          </div>
+          <span class="stack-name">Notion</span>
+          <span class="stack-level">능숙</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       PROJECTS
+  ══════════════════════════════════ -->
+    <section id="projects" class="section-wrap">
+      <div class="section-label">PROJECTS</div>
+      <h2 class="section-title font-display">주요 프로젝트</h2>
+      <p class="section-sub">
+        로그인하면 프로젝트를 추가하거나 수정할 수 있습니다.
+      </p>
+
+      <div class="project-grid" id="projectGrid">
+        <!-- Project cards injected here by JS -->
+      </div>
+
+      <div class="add-project-wrap">
+        <button class="btn-add-project" id="addProjectBtn">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          새 프로젝트 추가
+        </button>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       CONTACT
+  ══════════════════════════════════ -->
+    <section id="contact" class="section-wrap section-alt">
+      <div class="section-label">CONTACT</div>
+      <h2 class="section-title font-display">함께 만들어요</h2>
+      <p class="section-sub editable" contenteditable="true">
+        새로운 기회와 협업을 언제나 환영합니다. 편하게 연락 주세요!
+      </p>
+
+      <div class="contact-grid">
+        <!-- email -->
+        <div class="contact-card fade-up card-lavender">
+          <div class="contact-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+          </div>
+          <p class="contact-label">이메일</p>
+          <a
+            href="mailto:your@email.com"
+            class="contact-value editable"
+            contenteditable="true"
+            >your@email.com</a
+          >
+        </div>
+
+        <!-- github -->
+        <div class="contact-card fade-up delay-100 card-mint">
+          <div class="contact-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.4.6.1.82-.26.82-.58v-2c-3.34.72-4.04-1.6-4.04-1.6-.54-1.38-1.33-1.74-1.33-1.74-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.3c0 .32.22.7.83.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"
+              />
+            </svg>
+          </div>
+          <p class="contact-label">GitHub</p>
+          <a
+            href="https://github.com/yourusername"
+            target="_blank"
+            class="contact-value editable"
+            contenteditable="true"
+            >github.com/yourusername</a
+          >
+        </div>
+
+        <!-- 첨부파일(이력서) -->
+        <div class="contact-card fade-up delay-200 card-peach">
+          <div class="contact-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="12" y1="18" x2="12" y2="12" />
+              <line x1="9" y1="15" x2="15" y2="15" />
+            </svg>
+          </div>
+          <p class="contact-label">이력서 / 포트폴리오</p>
+          <label for="resumeUpload" class="resume-upload-label">
+            <span id="resumeFileName">파일을 선택하세요</span>
+            <span class="resume-btn">파일 선택</span>
+          </label>
+          <input
+            type="file"
+            id="resumeUpload"
+            accept=".pdf,.doc,.docx"
+            class="hidden"
+          />
+          <p id="resumeStatus" class="resume-status hidden"></p>
+        </div>
+
+        <!-- message -->
+        <div class="contact-card contact-message fade-up delay-150 card-sky">
+          <h3 class="font-display text-lg font-semibold mb-3">메시지 보내기</h3>
+          <div class="msg-field">
+            <label>이름</label>
+            <input type="text" placeholder="홍길동" class="msg-input" />
+          </div>
+          <div class="msg-field">
+            <label>이메일</label>
+            <input
+              type="email"
+              placeholder="your@email.com"
+              class="msg-input"
+            />
+          </div>
+          <div class="msg-field">
+            <label>메시지</label>
+            <textarea
+              rows="3"
+              placeholder="안녕하세요! 협업 제안드립니다..."
+              class="msg-input"
+            ></textarea>
+          </div>
+          <button class="btn-send" onclick="handleSend(event)">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+            전송하기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       FOOTER
+  ══════════════════════════════════ -->
+    <footer class="site-footer">
+      <p class="editable" contenteditable="true">
+        © 2025 홍길동 · 프론트엔드 개발자
+      </p>
+      <p class="footer-sub">Made with 💜 HTML · CSS · JavaScript</p>
+    </footer>
+
+    <!-- PROJECT MODAL -->
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <div class="modal-box" id="modalBox">
+        <button class="modal-close" id="modalClose" aria-label="닫기">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <h3 class="modal-title font-display">프로젝트 추가</h3>
+
+        <div class="modal-field">
+          <label>프로젝트명 *</label>
+          <input
+            id="mName"
+            type="text"
+            placeholder="AI 채팅 앱"
+            class="modal-input"
+          />
+        </div>
+        <div class="modal-field">
+          <label>설명 *</label>
+          <textarea
+            id="mDesc"
+            rows="3"
+            placeholder="어떤 프로젝트인지 간략히 설명해 주세요."
+            class="modal-input"
+          ></textarea>
+        </div>
+        <div class="modal-field">
+          <label>사용 기술 (쉼표로 구분)</label>
+          <input
+            id="mTags"
+            type="text"
+            placeholder="React, Python, ChatGPT API"
+            class="modal-input"
+          />
+        </div>
+        <div class="modal-field">
+          <label>GitHub 링크</label>
+          <input
+            id="mLink"
+            type="url"
+            placeholder="https://github.com/your/repo"
+            class="modal-input"
+          />
+        </div>
+        <div class="modal-field">
+          <label>카드 색상</label>
+          <div class="color-picker">
+            <button
+              class="color-opt selected"
+              data-color="lavender"
+              style="background: #e8e4f8"
+              title="라벤더"
+            ></button>
+            <button
+              class="color-opt"
+              data-color="mint"
+              style="background: #d4f0e8"
+              title="민트"
+            ></button>
+            <button
+              class="color-opt"
+              data-color="peach"
+              style="background: #ffe8dc"
+              title="피치"
+            ></button>
+            <button
+              class="color-opt"
+              data-color="sky"
+              style="background: #dcf0ff"
+              title="스카이"
+            ></button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-modal-cancel" id="modalCancel">취소</button>
+          <button class="btn-modal-save" id="modalSave">저장하기</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
